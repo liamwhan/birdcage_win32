@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Birdcage</AssemblyName>
+    <RootNamespace>Birdcage.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Birdcage.Core\Birdcage.Core.csproj" />
+    <ProjectReference Include="..\Birdcage.Helper\Birdcage.Helper.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Copy Birdcage.Helper build outputs next to Birdcage.exe so UAC fallback & service install always find it -->
+  <Target Name="CopyHelperOutput" AfterTargets="Build">
+    <PropertyGroup>
+      <HelperOutDir>$(MSBuildThisFileDirectory)..\Birdcage.Helper\bin\$(Configuration)\$(TargetFramework)\</HelperOutDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <HelperFiles Include="$(HelperOutDir)Birdcage.Helper.*" />
+      <HelperFiles Include="$(HelperOutDir)System.ServiceProcess.ServiceController.dll" Condition="Exists('$(HelperOutDir)System.ServiceProcess.ServiceController.dll')" />
+      <HelperRuntimeFiles Include="$(HelperOutDir)runtimes\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HelperFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(HelperRuntimeFiles)" DestinationFolder="$(TargetDir)runtimes\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

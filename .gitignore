@@ -1,3 +1,18 @@
-.build/
-build/
-.DS_Store
+# .NET build artifacts
+bin/
+obj/
+publish/
+artifacts/
+
+# IDE / Editor
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# OS
+Thumbs.db
+desktop.ini
+*.log
